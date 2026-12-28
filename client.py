@@ -2,7 +2,11 @@ import json
 import re
 import requests
 
-URL = "http://localhost:19002/query/service"
+import os
+
+# The NC endpoint enforces "timeout"; the CC endpoint (:19002) ignores it for
+# immediate queries (see NOTES.md), so an agent-facing client defaults to the NC.
+URL = os.environ.get("ASTERIX_URL", "http://localhost:19004/query/service")
 
 
 class AsterixError(Exception):
