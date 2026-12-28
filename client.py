@@ -1,4 +1,5 @@
 import json
+import re
 import requests
 
 URL = "http://localhost:19002/query/service"
@@ -10,7 +11,11 @@ class AsterixError(Exception):
     def __init__(self, code, msg):
         super().__init__(f"{code}: {msg}")
         self.code = code
-        self.msg = msg
+        self.msg = msg or ""
+        # The server always sends code 1; the real code (e.g. ASX0044,
+        # HYR0034) is only at the start of the message text.
+        m = re.match(r"([A-Z]{3}\d{4})", self.msg)
+        self.error_code = m.group(1) if m else None
 
 
 def run_query(statement, *, args=None, timeout="10s", readonly=True,

@@ -14,3 +14,6 @@
 - errors[].code is always 1. The real code (ASX0044, HYR0034, ...) is only inside msg.
   Source: ExecutionError.of() in asterix-app always creates ExecutionError(1, msg).
   Possible dev@ question: would they accept an extra field like "errorCode": "ASX0044"?
+- timeout is enforced on the NC endpoint (:19004, ASX0030) but ignored on the CC endpoint
+  (:19002) for normal queries: timeout=1ms ran ~25 s and succeeded. The docs (api.md) use
+  :19002 in every example and do not document timeout. Open question for dev@.
