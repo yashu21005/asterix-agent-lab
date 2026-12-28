@@ -79,3 +79,15 @@ def test_max_rows_truncates():
                   max_rows=5)
     assert len(r["rows"]) == 5
     assert r["truncated"] is True
+
+
+def test_error_code_is_parsed():
+    with pytest.raises(AsterixError) as e:
+        run_query("DROP DATASET TinySocial.FacebookUsers;")
+    assert e.value.error_code == "ASX0044"
+
+
+def test_timeout():
+    with pytest.raises(AsterixError) as e:
+        run_query("SELECT VALUE COUNT(*) FROM range(1, 200000000) r;", timeout="1ms")
+    assert e.value.error_code == "ASX0030"

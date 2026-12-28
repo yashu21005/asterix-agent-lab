@@ -1,8 +1,8 @@
 import json
-import re
-import requests
-
 import os
+import re
+
+import requests
 
 # The NC endpoint enforces "timeout"; the CC endpoint (:19002) ignores it for
 # immediate queries (see NOTES.md), so an agent-facing client defaults to the NC.
