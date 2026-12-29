@@ -14,7 +14,7 @@ def list_datasets(dataverse: str = "TinySocial") -> list[str]:
     return r["rows"]
 
 
-@mcp.tool()
+@mcp.tool(structured_output=True)
 def run_readonly_query(statement: str) -> dict:
     """Run one read-only SQL++ query. Returns rows (at most 100), warnings,
     and a 'truncated' flag. Data-changing statements are refused by the server."""
